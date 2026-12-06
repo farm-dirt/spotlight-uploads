@@ -1,0 +1,12 @@
+{
+ "youtube_platform_account_id": "UC-QyMlZoDYOHk8PiAMHvaWg",
+ "youtube_channel_name": "Tiny Lore (@tinyloremyths)",
+ "timezone": "Asia/Singapore",
+ "publish_time": "08:00",
+ "target_seconds": 40,
+ "voice": "am_michael",
+ "voice_speed": 1.15,
+ "github_repo": "farm-dirt/spotlight-uploads",
+ "template_episode": "kobe_airballs",
+ "max_upload_mb": 35
+}
