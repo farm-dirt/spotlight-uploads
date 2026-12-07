@@ -1,1 +1,93 @@
-[]
+[
+ {
+  "person": "Barack Obama",
+  "title": "Why Barack Obama Only Wore Gray or Blue Suits",
+  "why": "Cutting small choices to save energy for big ones (decision fatigue); everyone feels drained by tiny choices",
+  "proof": "well documented: Vanity Fair, Michael Lewis, Oct 2012",
+  "used": "2026-12-08"
+ },
+ {
+  "person": "Ed Sheeran",
+  "title": "How Ed Sheeran Beat His Stutter With Rap",
+  "why": "Practice and rhythm to fix a fear of speaking; many people dread talking",
+  "proof": "well documented: Sheeran in many interviews, 2015 AFS speech"
+ },
+ {
+  "person": "Beyonce",
+  "title": "Why Beyonce Created Sasha Fierce",
+  "why": "An alter ego to beat shyness on stage (self-distancing); everyone has a shy side",
+  "proof": "well documented: her own 2008 interviews"
+ },
+ {
+  "person": "J.K. Rowling",
+  "title": "How J.K. Rowling Handled 12 Rejections",
+  "why": "Rejection and persistence; everyone has been told no",
+  "proof": "well documented: Rowling and publisher accounts"
+ },
+ {
+  "person": "Michael Jordan",
+  "title": "How Michael Jordan Used Not Making Varsity",
+  "why": "Turning a setback into fuel; everyone has been left out",
+  "proof": "well documented: Jordan's own accounts, 2009 Hall of Fame speech"
+ },
+ {
+  "person": "Albert Einstein",
+  "title": "How Einstein Imagined Chasing a Light Beam",
+  "why": "Thought experiments, playing pictures in your head to solve problems",
+  "proof": "well documented: Einstein's Autobiographical Notes"
+ },
+ {
+  "person": "Serena Williams",
+  "title": "Why Serena Williams Read Notes to Herself Mid-Match",
+  "why": "Self-talk to stay calm under pressure",
+  "proof": "well documented: Wimbledon 2008 coverage, her interviews"
+ },
+ {
+  "person": "Simone Biles",
+  "title": "Why Simone Biles Stepped Back at Tokyo",
+  "why": "The twisties, mind and body out of sync; knowing when to stop",
+  "proof": "well documented: 2021 Olympics coverage, her own words"
+ },
+ {
+  "person": "Muhammad Ali",
+  "title": "Why Muhammad Ali Kept Saying I Am the Greatest",
+  "why": "Self-talk and belief before proof",
+  "proof": "well documented: recorded interviews"
+ },
+ {
+  "person": "Lionel Messi",
+  "title": "Why Lionel Messi Walks So Much in Matches",
+  "why": "Scanning and saving energy, watching before acting",
+  "proof": "well documented: match tracking data and analyst reports"
+ },
+ {
+  "person": "Usain Bolt",
+  "title": "Why Usain Bolt Danced Before His Races",
+  "why": "Staying loose to beat nerves; joking to relax",
+  "proof": "well documented: his own interviews and race footage"
+ },
+ {
+  "person": "Steve Jobs",
+  "title": "The Mirror Question Steve Jobs Asked Every Day",
+  "why": "A daily check on whether your days match what you want",
+  "proof": "well documented: Stanford commencement speech 2005"
+ },
+ {
+  "person": "Oprah Winfrey",
+  "title": "Why Oprah Kept a Gratitude Journal",
+  "why": "Gratitude shifts attention to what is good; easy habit anyone can try",
+  "proof": "well documented: Oprah's own writing and shows"
+ },
+ {
+  "person": "Roger Federer",
+  "title": "How Roger Federer Learned to Stop Smashing Rackets",
+  "why": "Controlling temper; a hothead teen learned calm",
+  "proof": "well documented: Federer interviews and biographies"
+ },
+ {
+  "person": "Adele",
+  "title": "How Adele Handles Her Stage Fright",
+  "why": "Even huge stars feel terror before a crowd; coping with nerves",
+  "proof": "well documented: Adele's own interviews"
+ }
+]
