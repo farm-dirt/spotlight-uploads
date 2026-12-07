@@ -7,10 +7,13 @@ that is the same every day, so each run is fast and repeatable.
 
 Commands (run from anywhere):
   setup                      install tools, fetch voice + sound libraries
-  new SLUG                   make ~/sd/SLUG with the engine + the newest episode as a starting template
+  new SLUG ["PERSON"]        make ~/sd/SLUG with the engine + the newest episode as a starting template
   voice SLUG [--target 40]   script.txt -> voice.wav fitted to the target length + word timings
   build SLUG "w1,w2,..."     captions (highlighted words) + assemble index.html + error check
-  sheet SLUG                 contact sheets (one frame every 0.5 s) -> ~/sd/SLUG/review/sheet_N.jpg
+  cues SLUG [music]          write cues.json automatically (whoosh per cut, pop per headline + cues_extra.json)
+  lint SLUG                  free automatic checks (script, shots, headlines, sound, package, final video)
+  sheet SLUG [step]          small contact sheet (1 frame per second, 1 image) -> ~/sd/SLUG/review/sheet_1.jpg
+  pack SLUG                  one short review file for the single reviewer -> ~/sd/SLUG/review/brief.md
   frames SLUG t1,t2,...      a strip of chosen frames -> ~/sd/SLUG/review/frames.png
   render SLUG                render video + mix voice/music/sound cues -> ~/sd/SLUG/final.mp4
   thumb SLUG T S FX FY "NAME" "LINE 1" "LINE *2*"   clean frame at time T, camera (S,FX,FY) -> thumb.png
@@ -18,6 +21,8 @@ Commands (run from anywhere):
   log SLUG "TITLE" "PERSON" "VIDEO_ID_OR_-"         record the episode in episodes.json (no repeats later)
   next8am                    next 8:00 am in the configured time zone, as UTC ISO (for publishAt)
   used                       list famous people + titles already made (avoid repeats)
+  ideas                      show the next unused ideas from the idea bank (ideas.json)
+  idea-add FILE.json         add ideas to the bank: [{"person","title","why","proof"}, ...]
 """
 import glob, json, os, re, shutil, subprocess, sys, datetime
 from zoneinfo import ZoneInfo
@@ -71,14 +76,14 @@ def setup():
     print('skill:', skill_dir()); print('setup ok')
 
 
-def new(slug):
+def new(slug, person=''):
     SK = skill_dir(); d = os.path.join(SD, slug); os.makedirs(os.path.join(d, 'src'), exist_ok=True); os.makedirs(os.path.join(d, 'review'), exist_ok=True)
     for f in glob.glob(os.path.join(SK, 'engine', '*')):
         shutil.copy(f, d)
     tpl = os.path.join(REPO, 'episodes', CFG['template_episode'], 'src')
     for f in os.listdir(tpl):
         shutil.copy(os.path.join(tpl, f), os.path.join(d, 'src', f))
-    meta(d, slug=slug, created=datetime.date.today().isoformat())
+    meta(d, slug=slug, created=datetime.date.today().isoformat(), **({'person': person} if person else {}))
     print(f'{d} ready. Edit src/episode_head.js, src/episode_body.js, src/episode_ui.js (template = {CFG["template_episode"]}).')
 
 
@@ -131,8 +136,22 @@ def build(slug, words=''):
     print('build ok', d + '/index.html')
 
 
-def sheet(slug):
-    d = ep(slug); node(os.path.join(skill_dir(), 'tools', 'contact_sheet.js'), d, meta(d)['DUR'], 0.5, os.path.join(d, 'review', 'sheet'))
+def sheet(slug, step='1'):
+    d = ep(slug)
+    for f in glob.glob(os.path.join(d, 'review', 'sheet_*.jpg')): os.remove(f)
+    node(os.path.join(REPO, 'tools', 'sheet.js'), d, meta(d)['DUR'], step, os.path.join(d, 'review', 'sheet'))
+
+
+def cues(slug, music='cinematic_tension'):
+    sh(['python3', os.path.join(REPO, 'tools', 'auto_cues.py'), ep(slug), music])
+
+
+def lint(slug):
+    sys.exit(subprocess.run(['python3', os.path.join(REPO, 'tools', 'lint.py'), ep(slug)]).returncode)
+
+
+def pack(slug):
+    sh(['python3', os.path.join(REPO, 'tools', 'pack.py'), ep(slug)])
 
 
 def frames(slug, ts):
@@ -183,10 +202,18 @@ def log(slug, title, person, vid='-'):
     p = os.path.join(REPO, 'episodes.json'); E = json.load(open(p)) if os.path.exists(p) else []
     E.append(dict(date=datetime.date.today().isoformat(), slug=slug, title=title, person=person, video=vid)); json.dump(E, open(p, 'w'), indent=1)
     d = os.path.join(SD, slug); keep = os.path.join(REPO, 'episodes', slug); os.makedirs(keep, exist_ok=True)
-    for f in ('script.txt', 'shotlist.md', 'cues.json', 'episode.json'):
+    for f in ('script.txt', 'shotlist.md', 'cues.json', 'cues_extra.json', 'episode.json', 'package.json', 'voice.words.json', 'voice.sentences.json'):
         if os.path.exists(os.path.join(d, f)): shutil.copy(os.path.join(d, f), keep)
     if os.path.isdir(os.path.join(d, 'src')): shutil.copytree(os.path.join(d, 'src'), os.path.join(keep, 'src'), dirs_exist_ok=True)
     git = lambda *a: sh(['git', '-C', REPO, *a])
+    ip = os.path.join(REPO, 'ideas.json')
+    if os.path.exists(ip):
+        I = json.load(open(ip))
+        for i in I:
+            if not i.get('used') and i.get('person', '').lower() == person.lower():
+                i['used'] = datetime.date.today().isoformat(); break
+        json.dump(I, open(ip, 'w'), indent=1)
+        git('add', 'ideas.json')
     git('add', 'episodes.json', f'episodes/{slug}')
     git('-c', 'user.name=farm-dirt', '-c', 'user.email=farm-dirt@users.noreply.github.com', 'commit', '-qm', f'episode: {title}')
     git('-c', 'push.negotiate=true', 'push', 'origin', 'HEAD:main')
@@ -207,6 +234,22 @@ def used():
         print(f"{e['date']}  {e['person']:<22} {e['title']}")
 
 
+def ideas(n='5'):
+    p = os.path.join(REPO, 'ideas.json'); I = [i for i in (json.load(open(p)) if os.path.exists(p) else []) if not i.get('used')]
+    done = {e['person'].lower() for e in (json.load(open(os.path.join(REPO, 'episodes.json'))) if os.path.exists(os.path.join(REPO, 'episodes.json')) else [])[-5:]}
+    I = [i for i in I if i.get('person', '').lower() not in done] or I
+    print(f'{len(I)} unused ideas in the bank' + ('  (LOW: add 10-20 more with idea-add)' if len(I) < 4 else ''))
+    for i in I[:int(n)]:
+        print(f"- {i['person']}: {i['title']}  | {i.get('why', '')}  | proof: {i.get('proof', '?')}")
+
+
+def idea_add(f):
+    p = os.path.join(REPO, 'ideas.json'); I = json.load(open(p)) if os.path.exists(p) else []
+    have = {(i['person'].lower(), i['title'].lower()) for i in I}; new = [i for i in json.load(open(f)) if (i['person'].lower(), i['title'].lower()) not in have]
+    json.dump(I + new, open(p, 'w'), indent=1); print(f'added {len(new)} ideas ({len(I) + len(new)} in the bank)')
+    sh(['git', '-C', REPO, 'add', 'ideas.json'])
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a: print(__doc__); sys.exit()
@@ -215,4 +258,5 @@ if __name__ == '__main__':
         i = args.index('--target'); target = args[i + 1]; args = args[:i] + args[i + 2:]; voice(*args, target=target)
     else:
         {'setup': setup, 'new': new, 'voice': voice, 'build': build, 'sheet': sheet, 'frames': frames, 'render': render, 'thumb': thumb,
-         'ship': ship, 'log': log, 'next8am': next8am, 'used': used}[cmd](*args)
+         'ship': ship, 'log': log, 'next8am': next8am, 'used': used,
+         'cues': cues, 'lint': lint, 'pack': pack, 'ideas': ideas, 'idea-add': idea_add}[cmd](*args)
