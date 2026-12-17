@@ -66,9 +66,9 @@ const blob=(x,z,p=s,w=.75,d=1.15)=>{const b=new THREE.Mesh(new THREE.PlaneGeomet
 const WZ=2.35;
 // a room. The person stands at 0,0,0 and faces +z. The window wall is at z=2.35, the door wall is far behind him.
 // room(g,{w,d,h, wall:()=>material, floor, ceil, beams, win:{x,hw,y0,y1,arch,bars,frame,curtain}, door:{x,hw,h,arch,color}, skirt:'#color'})  -> g.front = the window wall (hide it with fr:0)
-const room=(g,o={})=>{const w=o.w||8,d=o.d||8.5,h=o.h||5.2,bk=WZ-d,wm=o.wall||(()=>plasterM()),F=g.front=new THREE.Group();g.add(F);g.sky=true;const hole=(S,q)=>{if(!q)return;if(q.arch){S.holes.push(arch(q.x||0,q.hw,q.y0||0,q.y1));return}const p=new THREE.Path(),a=(q.x||0)-q.hw,b=(q.x||0)+q.hw,c=q.y0||0,e=q.y1;p.moveTo(a,c);p.lineTo(b,c);p.lineTo(b,e);p.lineTo(a,e);p.lineTo(a,c);S.holes.push(p)};
+const room=(g,o={})=>{const w=o.w||8,d=o.d||8.5,h=o.h||5.4,bk=WZ-d,wm=o.wall||(()=>plasterM()),F=g.front=new THREE.Group();g.add(F);g.sky=true;const hole=(S,q)=>{if(!q)return;if(q.arch){S.holes.push(arch(q.x||0,q.hw,q.y0||0,q.y1));return}const p=new THREE.Path(),a=(q.x||0)-q.hw,b=(q.x||0)+q.hw,c=q.y0||0,e=q.y1;p.moveTo(a,c);p.lineTo(b,c);p.lineTo(b,e);p.lineTo(a,e);p.lineTo(a,c);S.holes.push(p)};
  const sl=(q,dp,z,m,p,W2)=>{const S=new THREE.Shape();S.moveTo(-W2,0);S.lineTo(W2,0);S.lineTo(W2,h+2);S.lineTo(-W2,h+2);S.lineTo(-W2,0);hole(S,q);const x=add(p,new THREE.ExtrudeGeometry(S,{depth:dp,bevelEnabled:false,curveSegments:26}),m);x.position.z=z;return x};
- const W=o.win===undefined?{hw:1.2,y0:1.9,y1:4.4}:o.win;sl(W,.6,WZ,wm(3),F,w/2+6);
+ const W=o.win===undefined?{hw:1.2,y0:1.9,y1:4.7}:o.win;sl(W,.6,WZ,wm(3),F,w/2+6);
  const D=o.door===undefined?{x:-1,hw:.95,h:3.9}:o.door;if(D){D.y0=0;D.y1=D.h||3.9}sl(D,.5,bk-.5,wm(11),g,w/2+.3);
  for(const[x,r,sd]of[[-w/2,Math.PI/2,21],[w/2,-Math.PI/2,31]]){const G=new THREE.PlaneGeometry(d,h);G.translate(0,h/2,0);const q=new THREE.Mesh(G,wm(sd));q.material.shadowSide=THREE.DoubleSide;q.position.set(x,0,bk+d/2);q.rotation.y=r;q.receiveShadow=q.castShadow=true;g.add(q)}
  const fm=o.floor||plankM();const f1=new THREE.Mesh(new THREE.PlaneGeometry(w,d),fm);f1.rotation.x=-Math.PI/2;f1.position.set(0,0,bk+d/2);f1.receiveShadow=true;g.add(f1);const f2=g.apron=new THREE.Mesh(new THREE.PlaneGeometry(w+8,10),fm);f2.rotation.x=-Math.PI/2;f2.position.set(0,-.002,WZ+5);f2.receiveShadow=true;g.add(f2);

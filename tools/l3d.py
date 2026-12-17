@@ -119,7 +119,7 @@ def finish(s):
     sh(f'ffmpeg -v error -y -framerate {FPS} -i fin/%04d.jpg -i audio.wav -c:v libx264 -crf 14 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -t {D} clean.mp4');sh(['python3',K+'/tools/captions.py','clean.mp4','cap.json','final.mp4','--keys',','.join(S.get('gold',[])),'--shots','shots.json','--y','1080']);m['DUR']=D;json.dump(m,open('episode.json','w'))
     r=subprocess.run('ffmpeg -i final.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:" | tail -2; ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,duration -of csv=p=0 final.mp4; ls -la final.mp4',shell=True,capture_output=True,text=True);print(r.stdout)
     tt=[D*(i+.5)/24 for i in range(24)];sel='+'.join(f'eq(n\\,{int(x*FPS)})' for x in tt);sh(['ffmpeg','-v','error','-y','-i','final.mp4','-vf',f"select='{sel}',scale=225:-1,tile=8x3",'-fps_mode','vfr','-frames:v','1','sheet.jpg']);print(os.getcwd()+'/sheet.jpg')
-def thumb(s,t,name,l1,l2):ep(s);f=f'fin/{int(float(t)*FPS):04d}.jpg';sh(['python3',K+'/tools/thumb.py',f,name,l1,l2,'thumb.png']);print(os.getcwd()+'/thumb.png')
+def thumb(s,t,name,l1,l2):ep(s);f=t if os.path.exists(t) else f'fin/{int(float(t)*FPS):04d}.jpg';sh(['python3',K+'/tools/thumb.py',f,name,l1,l2,'thumb.png']);print(os.getcwd()+'/thumb.png')
 def check(s):
     ep(s);bad=[];txt=re.sub(r'\[[^\]]*\]','',open('script.txt').read());n=len(txt.split());a,E=shots();L=[q-p for p,q in zip(a,a[1:]+[E])];S=json.load(open('sound.json'))
     if not 115<=n<=150:bad.append(f'script has {n} words, want 120-145')

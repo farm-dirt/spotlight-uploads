@@ -2,7 +2,7 @@
 const LOOKS={shirt:'#40597f',collar:'#d9d3c4',pants:'#39404d',shoes:'#3a2317',ha:'#1d1712',hb:'#4a3a2c',hairTop:.16,hairSide:.05,iris:[.10,.06,.03]};
 const CAST={stand:await person({...LOOKS,tag:'messi',gaze:[0,.05]}),reach:await person({...LOOKS,tag:'paint',gaze:[-.05,.05]})};
 // ---- PLACES
-{const g=room(grp('home'),{w:8,d:8.5,h:5,wall:()=>plasterM('#8f8a7c'),floor:plankM(),beams:4,win:{hw:1.1,y0:1.9,y1:4.3,curtain:'#6d5a48'}});
+{const g=room(grp('home'),{w:8,d:8.5,h:5.4,wall:()=>plasterM('#8f8a7c'),floor:plankM(),beams:4,win:{hw:1.1,y0:1.9,y1:4.7,curtain:'#6d5a48'}});
  const t=table(g,-1.9,-1.2,Math.PI/2);addCandle(g,t,-.6,t.top,.2);books(t,.3,t.top,.1,4);bed(g,2.3,-2.6);rug(g,0,-.5,3.2,2.4);dust(g);blob(0,0,g)}
 {const g=grp('street',{sky:true,L:'dawn'});ground(g);tree(g,-4,-9);tree(g,5,-14,13);blob(0,0,g)}
 // ---- SHOTS: a = start second, set, v view, d what we see, c: move(from,[look at],fov, to,[look at],fov)

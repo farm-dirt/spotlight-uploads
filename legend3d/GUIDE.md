@@ -39,3 +39,9 @@ Cut on the word: take times from the list that `voice` prints. Every noun that i
 
 ## Steps
 `python3 tools/l3d.py` + `setup` → `new` → `voice` → `face` → `body` → write episode.js → `stills` (look, fix; 2-3 rounds) → `stills SLUG big:T` (1-2 faces at full size) → `check` → `render` (about 80 min: run it again and again until DONE) → `finish` → look at sheet.jpg → `thumb`. Do all fixing BEFORE render: if episode.js changes, all frames start again (to redo only some frames: delete those files in `fin/`, `touch _keep`, render again).
+
+## Tips from the first films
+- A window with top `y1` under 4.7 throws a shadow over his eyes. Keep it 4.7 or higher, or change `kd`.
+- Thumbnail: the words fill the top third, so use a frame where his face is in the middle or lower half. If no shot fits, add a short test shot, run `stills SLUG big:T`, and call `thumb SLUG big.jpg ...`. Then remove the test shot.
+- The thumb check: famous name, big clear face, eyes not covered by words, one gold word.
+- Before `render`, look for: hands or books inside other things, black areas, a face in hard shadow, the same room angle twice.
