@@ -201,6 +201,7 @@ def ship(slug):
 
 
 def log(slug, title, person, vid='-'):
+    subprocess.run(['git', '-C', REPO, 'pull', '-q', '--rebase', '--autostash', 'origin', 'main'])
     p = os.path.join(REPO, 'episodes.json'); E = json.load(open(p)) if os.path.exists(p) else []
     E.append(dict(date=datetime.date.today().isoformat(), slug=slug, title=title, person=person, video=vid)); json.dump(E, open(p, 'w'), indent=1)
     d = os.path.join(SD, slug); keep = os.path.join(REPO, 'episodes', slug); os.makedirs(keep, exist_ok=True)

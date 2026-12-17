@@ -145,7 +145,7 @@ def approvals(q=False):
     if not q:print(f"{n} of {d['need']} approved.",'ASK FIRST: wait for the user\'s yes in this chat before posting.' if n<d['need'] else 'AUTO: you may schedule this one without asking, if the safety gate passes.')
     return d
 def approve(s):
-    d=approvals(True)
+    subprocess.run(['git','-C',REPO,'pull','-q','--rebase','--autostash','origin','main']);d=approvals(True)
     if s not in d['approved']:d['approved'].append(s)
     json.dump(d,open(AP,'w'),indent=1);g=['git','-C',REPO];sh(g+['add','approvals.json']);sh(g+['-c','user.name=farm-dirt','-c','user.email=farm-dirt@users.noreply.github.com','commit','-qm','approved: '+s]);sh(g+['push','-q','origin','HEAD:main']);approvals()
 if __name__=='__main__':
