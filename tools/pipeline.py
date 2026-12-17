@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Spotlight Desk daily Shorts pipeline: the mechanical steps.
+"""Spotlight Desk Shorts pipeline.
+NEW STYLE (Dec 2026): films are made with tools/l3d.py (3D legend kit, see legend3d/GUIDE.md).
+From this file use only: ship, log, next8am, used, ideas, idea-add. The other commands belong to the OLD 2D style.
 
 Claude (in the daily scheduled task) does the thinking: ideas, research, script,
 reviews, and writing each episode's animation code. This script does everything
@@ -202,7 +204,7 @@ def log(slug, title, person, vid='-'):
     p = os.path.join(REPO, 'episodes.json'); E = json.load(open(p)) if os.path.exists(p) else []
     E.append(dict(date=datetime.date.today().isoformat(), slug=slug, title=title, person=person, video=vid)); json.dump(E, open(p, 'w'), indent=1)
     d = os.path.join(SD, slug); keep = os.path.join(REPO, 'episodes', slug); os.makedirs(keep, exist_ok=True)
-    for f in ('script.txt', 'shotlist.md', 'cues.json', 'cues_extra.json', 'episode.json', 'package.json', 'voice.words.json', 'voice.sentences.json'):
+    for f in ('script.txt', 'shotlist.md', 'cues.json', 'cues_extra.json', 'episode.json', 'package.json', 'voice.words.json', 'voice.sentences.json', 'person.py', 'episode.js', 'sound.json', 'fact_note.md'):
         if os.path.exists(os.path.join(d, f)): shutil.copy(os.path.join(d, f), keep)
     if os.path.isdir(os.path.join(d, 'src')): shutil.copytree(os.path.join(d, 'src'), os.path.join(keep, 'src'), dirs_exist_ok=True)
     git = lambda *a: sh(['git', '-C', REPO, *a])

@@ -1,0 +1,5 @@
+{"mood": [[0, "lonely"], [20, "warm"], [32, "quiet"], [36, "big"], [44, "end"]],
+ "bells": [36.1, 36.6, 37.2],
+ "cues": [["night_ambience", 0, 7, 0.10], ["footsteps_gravel", 8, 2, 0.06]],
+ "cap_fix": [["eighteen eighty-nine,", "1889,"]],
+ "gold": ["home", "star"]}

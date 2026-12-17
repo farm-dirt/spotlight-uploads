@@ -1,0 +1,9 @@
+<!doctype html><style>body{margin:0}</style><script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script><script type=module>
+import * as T from 'three';const g=async(n,C)=>new C(await(await fetch('mesh/clay_'+n+'.bin')).arrayBuffer());
+const G=new T.BufferGeometry();G.setAttribute('position',new T.BufferAttribute(await g('v',Float32Array),3));G.setAttribute('normal',new T.BufferAttribute(await g('n',Float32Array),3));G.setIndex(new T.BufferAttribute(await g('t',Uint32Array),1));
+const W=1800,H=1400,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);document.body.append(R.domElement);R.shadowMap.enabled=true;R.autoClear=false;R.setScissorTest(true);
+const s=new T.Scene();s.background=new T.Color('#6a6f78');const m=new T.Mesh(G,new T.MeshStandardMaterial({color:'#d8b59c',roughness:.6}));m.castShadow=m.receiveShadow=true;s.add(m);
+const l=new T.DirectionalLight('#fff',2.6);l.position.set(2,6,5);l.target.position.set(0,2.8,0);l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-2.5,right:2.5,top:2.5,bottom:-3,far:20});l.shadow.bias=-.0004;l.shadow.normalBias=.008;s.add(l,l.target,new T.HemisphereLight('#dfe8ff','#5a4a40',1.5));
+const v=(i,j,w,h,y,d,a,f)=>{const c=new T.PerspectiveCamera(f,w/h,.1,50);c.position.set(Math.sin(a)*d,y,Math.cos(a)*d);c.lookAt(0,y,0);R.setViewport(i,j,w,h);R.setScissor(i,j,w,h);R.render(s,c)};
+v(0,700,600,700,3.42,6,0,8.6);v(600,700,600,700,3.42,6,.65,8.6);v(1200,700,600,700,3.42,6,1.57,8.6);v(0,0,600,700,1.9,14,0,17);v(600,0,600,700,1.9,14,2.6,17);v(1200,0,600,700,1.9,14,1.57,17);window.info=0;window.ready=1;
+</script>

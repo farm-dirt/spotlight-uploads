@@ -1,3 +1,9 @@
+# Spotlight Desk Shorts
+
+**Style since Dec 17, 2026: 3D "night blue and gold" legend films.** Read `legend3d/GUIDE.md`, run `python3 tools/l3d.py` for the commands. `tools/pipeline.py` is still used for ideas, shipping, logging and the 8 am time. The text below describes the old 2D style.
+
+---
+
 # spotlight-uploads
 Temporary hand-off for daily Shorts uploads.
 

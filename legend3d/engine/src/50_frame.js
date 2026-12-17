@@ -1,0 +1,16 @@
+
+// FRAME (do not edit): plays SHOTS. Places, people, lights and lens for every frame.
+const FPS=24;SHOTS.forEach((q,i)=>q.b=i+1<SHOTS.length?SHOTS[i+1].a:END);window.SHOTS=SHOTS.map(q=>({start:q.a,end:q.b,set:q.set,view:q.v,desc:q.d,cap_y:q.cap||1080}));
+const look=(p,t,f,r=0)=>{cam.position.set(...p);cam.fov=f;cam.lookAt(...t);cam.rotateZ(r);cam.updateProjectionMatrix();cam.updateMatrixWorld()};cam.far=420;key.shadow.camera.layers.enable(1);
+window.N=Math.round(END*FPS);window.frame=async(i,sub)=>{const t=i/FPS+1e-4,q=SHOTS.find(x=>t>=x.a&&t<x.b)||SHOTS[SHOTS.length-1],u=(t-q.a)/(q.b-q.a);WT.value=t;const G=SET[q.set];if(!G)throw Error('no set '+q.set);
+ for(const k in SET)SET[k].visible=k===q.set;OUT.visible=!!(q.sky??G.sky);const fld=!!(q.field??G.field);OUT.children.forEach(o=>o.visible=fld||o===SKY||HM.includes(o.material)||o===STARG);OUT.position.y=G.skyY||0;
+ if(G.front){G.front.traverse(o=>{if(o.isMesh)o.layers.set(q.fr===0?1:0)});G.apron.visible=q.fr===0}
+ const ex=light(q.L||G.L||'night',{...(G.lo||{}),...(q.lo||{})});G.lamps.forEach((c,j)=>{const f=c.flame?1+.10*Math.sin(t*13+j)+.07*Math.sin(t*21.7+j*2):1;c.l.intensity=c.base*f*(q.lamp??1);if(c.f)c.f.scale.set(.088*(1+.06*Math.sin(t*17+j)),.22*(1+.09*Math.sin(t*11+j)),1)});if(G.dust)G.dust.position.set(.12*Math.sin(t*.3),.10*Math.sin(t*.23),.1*Math.cos(t*.27));
+ const br=Math.sin(t*2.1),A=q.act?q.act(u,t):{};for(const k in CAST){const m=CAST[k];m.visible=k===q.who;if(!m.visible)continue;const[x,z,ry,y]=q.pos||[0,0,0,0];m.position.set(x,y||0,z);m.rotation.set(0,ry||0,0);m.act({br,...A});if(m.hold)m.hold(A.arm||0);if(q.walk){const k2=Q(Math.min(1,u*1.15)),w=Math.min(1,(1-k2)*4);m.position.x+=.03*Math.sin(t*5.6)*w;m.position.y+=.030*Math.abs(Math.sin(t*5.6))*w;m.position.z+=mx(q.walk[0],q.walk[1],k2);m.rotation.z=.012*Math.sin(t*5.6)*w}}
+ STARG.scale.setScalar(1);STARG.position.set(0,0,0);if(q.star!==undefined)STARG.visible=!!q.star;if(q.star>1){const k=1+(q.star-1)*Q(u)+.04*Math.sin(t*6);STARG.position.copy(STAR).multiplyScalar(1-k);STARG.scale.setScalar(k)}
+ if(G.tick)G.tick(q,u,t);if(q.fx)q.fx(u,t,G);
+ const step=v=>{const w=Math.max(0,Math.min(1,u+(v-.5)*.5/FPS/(q.b-q.a))),[p,g,f]=q.c(w),j=.006;look([p[0]+j*Math.sin(t*1.1),p[1]+j*Math.sin(t*1.7+1),p[2]],g,f,.003*Math.sin(t*.8))};step(.5);
+ const fo=q.fo2?m3(q.fo,q.fo2,sst(.25,.6,u)):q.fo,fd=V(...fo).applyMatrix4(cam.matrixWorldInverse),ey=q.eye?1-sst(0,.7,u):0;
+ finish(R,s,cam,W,H,{sub,step,focus:-fd.z,aperture:((q.ap??4)+14*ey)*K2,maxBlur:((q.mb??7)+16*ey)*K2,bloom:.50,exposure:ex*(q.eye?.8+.2*sst(0,.5,u):1),vig:.62,ao:1.9,sat:(q.L||G.L)==='dawn'?1.0:.95,shadow:[-.006,.000,.012],high:[.022,.010,-.018]});
+ if(q.eye){const c2=window.EC||=Object.assign(document.createElement('canvas'),{width:W,height:H}),x=c2.getContext('2d');x.drawImage(R.domElement,0,0);const op=.80+.30*sst(0,.75,u)-.28*Math.exp(-Math.pow((u-.42)/.07,2));x.save();x.filter=`blur(${28*K2}px)`;x.fillStyle='#04060c';for(const sg of[-1,1]){x.beginPath();const y=H/2+sg*H*.62*op;x.moveTo(-60,H/2+sg*H*.10*op);x.quadraticCurveTo(W/2,y+sg*H*.12*op,W+60,H/2+sg*H*.10*op);x.lineTo(W+60,H/2+sg*H);x.lineTo(-60,H/2+sg*H);x.fill()}x.restore();return c2.toDataURL('image/jpeg',.93)}
+ return R.domElement.toDataURL('image/jpeg',.93)};window.ready=1;
